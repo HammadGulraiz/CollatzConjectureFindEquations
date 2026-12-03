@@ -48,7 +48,7 @@ public class ConfirmConjecture {
                         System.out.println("#############Switching Value to : " + (x + 1) + "#############");
                         hmap.clear();
                         new Thread(() -> {
-                            performEquation(x++);
+                            performEquation(++x);
                         }).start();
                         break;
                     }
