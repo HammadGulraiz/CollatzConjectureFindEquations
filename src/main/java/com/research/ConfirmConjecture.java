@@ -68,6 +68,9 @@ public class ConfirmConjecture {
             }
             System.out.println("Ending Result :: " + carrier);
             return carrier;
+        } catch (ArithmeticException overflow) {
+            System.out.println("***************************************Conjucture Failed (long overflow)****************************************************");
+            return null;
         } catch (Exception exe) {
             System.out.println("^^^^^^^^^^^^^^^^^^Found Error^^^^^^^^^^^^^^^^^^" + exe);
             return null;
@@ -76,7 +79,7 @@ public class ConfirmConjecture {
 
     private Long oddMultiplier(Long result) {
 
-        result = (intiator * result) + followerAddition;
+        result = Math.addExact(Math.multiplyExact((long) intiator, result), followerAddition);
 //        result = (intiator * result) - followerAddition;
         System.out.println("Odd Result :: " + result);
         return result;
