@@ -52,7 +52,7 @@ public class ConjectureFindEquation {
                         hmap.clear();
                         loopInitialValue++;
                         if (loopInitialValue <= loopThreshold) {
-                            performEquation(x++);
+                            performEquation(++x);
                         }
                         break;
                     }
