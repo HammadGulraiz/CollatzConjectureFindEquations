@@ -28,7 +28,6 @@ public class ConjectureFindEquation {
     public static void main(String[] args) {
         System.out.println("*************Conjucture Starts*************");
         ConjectureFindEquation con = new ConjectureFindEquation();
-        con.performEquation(x);
         while (conjuctureFailed && divider <= 20) {
             while (conjuctureFailed && followerAddition <= 20) {
                 hmap.clear();
