@@ -74,6 +74,11 @@ public class ConjectureFindEquation {
             }
             System.out.println("Ending Result :: " + carrier);
             return carrier;
+        } catch (ArithmeticException overflow) {
+            System.out.println("*************Conjucture Failed (long overflow) - Switching Equation" + intiator + "x" + " + " + (followerAddition + 1) + " AND Dividing Rule is = " + divider + "*************");
+            conjuctureFailed = true;
+            loopInitialValue = 1;
+            return null;
         } catch (Exception exe) {
             System.out.println("^^^^^^^^^^^^^^^^^^Found Error^^^^^^^^^^^^^^^^^^" + exe);
             return null;
@@ -82,7 +87,7 @@ public class ConjectureFindEquation {
 
     private Long oddMultiplier(Long result) {
 
-        result = (intiator * result) + followerAddition;
+        result = Math.addExact(Math.multiplyExact((long) intiator, result), followerAddition);
 //        result = (intiator * result) - followerAddition;
         System.out.println("Odd Result :: " + result);
         return result;
